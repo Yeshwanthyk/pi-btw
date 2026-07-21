@@ -1,0 +1,36 @@
+{
+  "name": "pi-btw",
+  "version": "0.1.0",
+  "description": "Persistent read-only side conversations for Pi",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "btw",
+    "side-conversation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yeshwanthyk/pi-btw.git"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "format": "prettier --write \"extensions/**/*.ts\" \"test/**/*.ts\" \"*.{json,md}\""
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/btw/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^0.80.10",
+    "@types/node": "^24.0.0",
+    "prettier": "^3.6.0",
+    "typescript": "^5.9.0"
+  }
+}
