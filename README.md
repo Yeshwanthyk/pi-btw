@@ -4,7 +4,7 @@ Persistent, read-only side conversations for [Pi](https://github.com/earendil-wo
 
 ## Requirements
 
-Install the current `pi-subagents` package first; `pi-btw` uses its isolated interactive-session runtime and floating takeover UI.
+Install the current `pi-subagents` package first; `pi-btw` uses its isolated interactive-session and external-host runtime.
 
 ```bash
 pi install git:github.com/Yeshwanthyk/pi-subagents
@@ -16,17 +16,10 @@ Reload an existing Pi session with `/reload`.
 ## Commands
 
 ```text
-/btw <question>  Open a new floating side conversation
+/btw <question>  Open a new side conversation
 /btw-sessions    List and reopen BTW sessions
 ```
 
 BTW sessions inherit the active parent conversation but use a strict read/research-only tool allowlist. They never appear in `/subagents` and never inject results into the parent conversation.
 
-Inside a floating BTW session:
-
-```text
-o    Move the session into the current Herdr tab host, cmux workspace, or tmux session
-Esc  Return to the parent session
-```
-
-Pop-out uses only the host Pi currently runs inside. The floating runtime is disposed before the same session file is opened externally.
+When Pi runs inside Herdr, `/btw` creates and focuses a new interactive Herdr tab before starting the first BTW turn. Elsewhere it retains the floating takeover UI. `/btw-sessions` focuses an existing external tab or reopens a floating session.

@@ -25,6 +25,8 @@ interface InteractiveSession {
   createdAt: number;
   cwd: string;
   sessionFile?: string;
+  host?: "herdr" | "cmux" | "tmux";
+  target?: string;
 }
 
 interface BtwRecord {
@@ -35,6 +37,12 @@ interface BtwRecord {
   location: "floating" | "external" | "closed";
   host?: "herdr" | "cmux" | "tmux";
   target?: string;
+}
+
+export function currentBtwExternalHost(
+  env: NodeJS.ProcessEnv = process.env,
+): "herdr" | undefined {
+  return env.HERDR_ENV === "1" && env.HERDR_WORKSPACE_ID ? "herdr" : undefined;
 }
 
 function titleFor(question: string): string {
@@ -187,19 +195,23 @@ export default function btwExtension(pi: ExtensionAPI) {
             cwd: ctx.cwd,
             tools: [...BTW_TOOLS],
             open: true,
+            externalHost: currentBtwExternalHost(),
             sessionSeed: {
               kind: "fork",
               parentSessionFile,
               parentLeafId,
             },
           },
+          currentBtwExternalHost() ? 45_000 : 10_000,
         );
         save({
           id: session.id,
           title: session.title,
           createdAt: session.createdAt,
           sessionFile: session.sessionFile,
-          location: "floating",
+          location: session.host === "herdr" ? "external" : "floating",
+          host: session.host,
+          target: session.target,
         });
       } catch (error) {
         ctx.ui.notify(
